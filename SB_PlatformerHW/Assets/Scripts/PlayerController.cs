@@ -52,7 +52,7 @@ public class PlayerController : MonoBehaviour
         if (other.gameObject.CompareTag("Death")) //When hitting death tag, level resets
         {
             //Debug.Log("Hitting death trigger");
-            SceneManager.LoadScene("GameScene");
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         if (other.gameObject.CompareTag("Win")) //when hitting win tag, loads win scene
@@ -60,5 +60,16 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("You're Winner");
             SceneManager.LoadScene("WinScene");
         }
+
+        if (other.gameObject.CompareTag("Portal")) //changing the scene to next level
+        {
+            Debug.Log("I passed to the next level");
+            LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
+        }
+    }
+
+    public void LoadNextLevel(int levelIndex)
+    {
+        SceneManager.LoadScene(levelIndex);
     }
 }
