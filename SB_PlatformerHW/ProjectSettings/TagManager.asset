@@ -8,6 +8,8 @@ TagManager:
   - Death
   - Win
   - Portal
+  - Moveable
+  - DeathWallTrigger
   layers:
   - Default
   - TransparentFX
@@ -16,8 +18,8 @@ TagManager:
   - Water
   - UI
   - Ground
-  - 
-  - 
+  - Wall of Death
+  - Player
   - 
   - 
   - 

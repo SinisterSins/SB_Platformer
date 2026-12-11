@@ -4,6 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] GameManager gameManager;
     InputAction moveInput;
 
     public float speed;
@@ -46,7 +47,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    
     private void OnCollisionEnter2D(Collision2D other)
     {
         if (other.gameObject.CompareTag("Death")) //When hitting death tag, level resets
@@ -61,15 +61,21 @@ public class PlayerController : MonoBehaviour
             SceneManager.LoadScene("WinScene");
         }
 
-        if (other.gameObject.CompareTag("Portal")) //changing the scene to next level
+        if (gameObject.CompareTag("Portal")) //changing the scene to next level
         {
             Debug.Log("I passed to the next level");
-            LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
+            gameManager.LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 
-    public void LoadNextLevel(int levelIndex)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        SceneManager.LoadScene(levelIndex);
+        if (other.gameObject.CompareTag("DeathWallTrigger"))
+        {
+            //set Wall of Death slide joint to active
+            Debug.Log("Wall of Death is coming!");
+            gameManager.ActivateDeathWall();
+
+        }
     }
 }
