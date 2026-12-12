@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
@@ -17,11 +18,15 @@ public class PlayerController : MonoBehaviour
     public float checkSize;
     public LayerMask groundLayer;
 
+    //Death Wall Text Stuff
+    [SerializeField] Canvas deathWallCanvas;
+
     bool onGround;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         moveInput = InputSystem.actions.FindAction("Move");
+        deathWallCanvas.enabled = false;
     }
 
     // Update is called once per frame
@@ -68,6 +73,7 @@ public class PlayerController : MonoBehaviour
         {
             //set Wall of Death slide joint to active
             Debug.Log("Wall of Death is coming!");
+            StartCoroutine(DeathWallText());
             gameManager.ActivateDeathWall();
         }
 
@@ -76,5 +82,12 @@ public class PlayerController : MonoBehaviour
             Debug.Log("I passed to the next level");
             gameManager.LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
         }
+    }
+
+    IEnumerator DeathWallText()
+    {
+        deathWallCanvas.enabled = true;
+        yield return new WaitForSeconds(2f);
+        deathWallCanvas.enabled = false;
     }
 }
