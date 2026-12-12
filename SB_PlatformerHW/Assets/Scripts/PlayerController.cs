@@ -60,12 +60,6 @@ public class PlayerController : MonoBehaviour
             //Debug.Log("You're Winner");
             SceneManager.LoadScene("WinScene");
         }
-
-        if (gameObject.CompareTag("Portal")) //changing the scene to next level
-        {
-            Debug.Log("I passed to the next level");
-            gameManager.LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
-        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -75,7 +69,12 @@ public class PlayerController : MonoBehaviour
             //set Wall of Death slide joint to active
             Debug.Log("Wall of Death is coming!");
             gameManager.ActivateDeathWall();
+        }
 
+        if (other.gameObject.CompareTag("Portal")) //changing the scene to next level
+        {
+            Debug.Log("I passed to the next level");
+            gameManager.LoadNextLevel(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 }

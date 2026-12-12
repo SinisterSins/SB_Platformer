@@ -10,6 +10,7 @@ TagManager:
   - Portal
   - Moveable
   - DeathWallTrigger
+  - Platflorm
   layers:
   - Default
   - TransparentFX
@@ -52,6 +53,9 @@ TagManager:
     locked: 0
   - name: Game
     uniqueID: 2941323805
+    locked: 0
+  - name: UI
+    uniqueID: 254302183
     locked: 0
   m_RenderingLayers:
   - Default
